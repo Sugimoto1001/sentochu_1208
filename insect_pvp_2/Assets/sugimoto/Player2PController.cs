@@ -32,6 +32,7 @@ public class Player2PController : MonoBehaviour
     public bool canstan_2P = false;
     public bool Stomp = false;
     public bool isThrown = false;
+    private bool isTriggered = false;
 
     //コルーチン実装
     public float attack_time = 2.0f;
@@ -103,8 +104,10 @@ public class Player2PController : MonoBehaviour
     //SE
     public AudioClip normal_SE;
     public AudioClip strong_SE;
-
     public AudioClip Stomp_SE;
+    public AudioClip jump_SE;
+    public AudioClip dash_SE;
+    public AudioClip growth_SE;
 
     AudioSource play_SE;
     [SerializeField] private InputAction _inputAction;
@@ -293,7 +296,12 @@ public class Player2PController : MonoBehaviour
 
         }
 
-        if (attack_cooltime == Max_attack_cooltime - 100)
+        if (Input.GetKeyDown(KeyCode.RightControl))
+        {
+            OKattack = true;
+        }
+
+            if (attack_cooltime == Max_attack_cooltime - 100)
         {
             canattack = false;
             goattack_2P = false;
@@ -458,6 +466,7 @@ public class Player2PController : MonoBehaviour
                     activeDashKey = KeyCode.None; // 直後のバグ防止に一旦クリア
                     activeDashKey = KeyCode.LeftArrow;
                     currentSpeed = dashSpeed;
+                    play_SE.PlayOneShot(dash_SE);
                     //Debug.Log("右ダッシュ開始！");
                 }
                 lastDTime = Time.time;
@@ -472,6 +481,7 @@ public class Player2PController : MonoBehaviour
                     activeDashKey = KeyCode.None;
                     activeDashKey = KeyCode.RightArrow;
                     currentSpeed = dashSpeed;
+                    play_SE.PlayOneShot(dash_SE);
                     //Debug.Log("左ダッシュ開始！");
                 }
                 lastATime = Time.time;
@@ -502,6 +512,8 @@ public class Player2PController : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D collision)
     {
+        
+
         if (isStopped && ((1 << collision.gameObject.layer) & groundLayer) != 0)
         {
             rbody.linearVelocity = new Vector2(0f, rbody.linearVelocity.y);
@@ -511,7 +523,7 @@ public class Player2PController : MonoBehaviour
 
         if (collision.gameObject.layer == LayerMask.NameToLayer("Player_1") && goattack_2P == true && normal == true && Stomp == false)
         {
-
+            
 
             if (hasGrown == true)
             {
@@ -520,6 +532,7 @@ public class Player2PController : MonoBehaviour
                     ToDamage.ToDamage_1P(attack_powar);
                     //Debug.Log("ダメージ成功a");
                     play_SE.PlayOneShot(normal_SE);
+                    isTriggered = true;
                     goattack_2P = false;
                     normal = false;
                 }
@@ -528,10 +541,11 @@ public class Player2PController : MonoBehaviour
             {
                 if (collision.TryGetComponent<attack_1P>(out var ToDamage))
                 {
-                    ToDamage.ToStun_1P(true);
+                    
                     ToDamage.ToDamage_1P_baby(attack_powar);
                     //Debug.Log("ダメージ成功");
                     play_SE.PlayOneShot(normal_SE);
+                    isTriggered = true;
                     goattack_2P = false;
                     normal = false;
                     //Debug.Log("omaeyowai");
@@ -540,8 +554,9 @@ public class Player2PController : MonoBehaviour
         }
 
 
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_1") && Stomp == false)
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_1") && Stomp == false && strong == true)
         {
+            
 
             if (hasGrown == true)
             {
@@ -550,6 +565,7 @@ public class Player2PController : MonoBehaviour
                     ToDamage.ToStun_1P(true);
                     ToDamage.ToDamage_1P_strong(attack_powar);
                     //Debug.Log("ダメージ成功");
+                    isTriggered = true;
                     play_SE.PlayOneShot(strong_SE);
                     goattack_2P = false;
                     strong = false;
@@ -566,6 +582,7 @@ public class Player2PController : MonoBehaviour
                     ToDamage.ToStun_1P(true);
                     ToDamage.ToDamage_1P_strong_baby(attack_powar);
                     //Debug.Log("ダメージ成功");
+                    isTriggered = true;
                     play_SE.PlayOneShot(strong_SE);
                     goattack_2P = false;
                     strong = false;
@@ -634,6 +651,7 @@ public class Player2PController : MonoBehaviour
         strong = false;
         normal = false;
         Stomp = false;
+       
     }
 
     void growth()
@@ -641,6 +659,7 @@ public class Player2PController : MonoBehaviour
         hasGrown = true;
         float directionX = Mathf.Sign(transform.localScale.x);
         transform.localScale = new Vector3(0.7f * directionX, 0.7f, 0.7f);
+        play_SE.PlayOneShot(growth_SE);
     }
 
     // 2Pから呼び出されるノックバックの受付メソッド

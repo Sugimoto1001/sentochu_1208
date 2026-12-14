@@ -80,6 +80,18 @@ public class Player1PController_kumo : MonoBehaviour
     // クモの糸で引き寄せられているか
     private bool isBeingWebPulled = false;
 
+    //SE
+    public AudioClip normal_SE;
+    public AudioClip strong_SE;
+    public AudioClip Stomp_SE;
+    public AudioClip jump_SE;
+    public AudioClip dash_SE;
+    public AudioClip growth_SE;
+
+
+    AudioSource play_SE;
+
+
     [SerializeField] private InputAction _inputAction;
 
     void Start()
@@ -87,6 +99,7 @@ public class Player1PController_kumo : MonoBehaviour
         // Rigidbody2Dをとってくる
         rbody = this.GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
+        play_SE = GetComponent<AudioSource>();
         goattack_1P = false;
         canattack = false;
         currentSpeed = speed; // 初期速度は通常速度
@@ -228,6 +241,11 @@ public class Player1PController_kumo : MonoBehaviour
 
         }
 
+        if (Input.GetKey(KeyCode.E))
+        {
+            OKattack = true;
+        }
+
         if (attack_cooltime == Max_attack_cooltime - 5)
         {
             canattack = false;
@@ -350,6 +368,7 @@ public class Player1PController_kumo : MonoBehaviour
                 isDashing = false;
                 activeDashKey = KeyCode.None;
                 UpdateCurrentSpeed();
+
                 Debug.Log("通常移動に戻りました");
             }
         }
@@ -363,6 +382,7 @@ public class Player1PController_kumo : MonoBehaviour
                     isDashing = true;
                     activeDashKey = KeyCode.D;
                     UpdateCurrentSpeed();
+                    play_SE.PlayOneShot(dash_SE);
                     Debug.Log("右ダッシュ開始！");
                 }
                 lastDTime = Time.time;
@@ -376,6 +396,7 @@ public class Player1PController_kumo : MonoBehaviour
                     isDashing = true;
                     activeDashKey = KeyCode.A;
                     UpdateCurrentSpeed();
+                    play_SE.PlayOneShot(dash_SE);
                     Debug.Log("左ダッシュ開始！");
                 }
                 lastATime = Time.time;
@@ -401,6 +422,7 @@ public class Player1PController_kumo : MonoBehaviour
         //現在の左右の向きを維持したまま、サイズだけでかくする
         float directionX = Mathf.Sign(transform.localScale.x); // 現在の向き（1か-1）を取得
         transform.localScale = new Vector3(0.7f * directionX, 0.7f, 0.7f);
+        play_SE.PlayOneShot(growth_SE);
     }
 
 
@@ -438,7 +460,7 @@ public class Player1PController_kumo : MonoBehaviour
                 {
                     ToDamage.ToDamage_2P(attack_powar);
                     Debug.Log("ダメージ成功a");
-
+                    play_SE.PlayOneShot(normal_SE);
                     goattack_1P = false;
                     normal = false;
                 }
@@ -449,7 +471,7 @@ public class Player1PController_kumo : MonoBehaviour
                 {
                     ToDamage.ToDamage_2P_baby(attack_powar);
                     Debug.Log("ダメージ成功");
-                    // play_SE.PlayOneShot(normal_SE);
+                    play_SE.PlayOneShot(normal_SE);
                     goattack_1P = false;
                     normal = false;
                     //Debug.Log("omaeyowai");

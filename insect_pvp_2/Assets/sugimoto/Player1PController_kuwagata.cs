@@ -95,9 +95,10 @@ public class Player1PController_kuwagata : MonoBehaviour
     //SE
     public AudioClip normal_SE;
     public AudioClip strong_SE;
-
     public AudioClip Stomp_SE;
-
+    public AudioClip jump_SE;
+    public AudioClip dash_SE;
+    public AudioClip growth_SE;
 
 
 
@@ -463,6 +464,7 @@ public class Player1PController_kuwagata : MonoBehaviour
                 isDashing = false;
                 activeDashKey = KeyCode.None;
                 currentSpeed = speed;
+
                 //Debug.Log("通常移動に戻りました");
             }
         }
@@ -477,6 +479,7 @@ public class Player1PController_kuwagata : MonoBehaviour
                     activeDashKey = KeyCode.None; // 直後のバグ防止に一旦クリア
                     activeDashKey = KeyCode.D;
                     currentSpeed = dashSpeed;
+                    play_SE.PlayOneShot(dash_SE);
                     //Debug.Log("右ダッシュ開始！");
                 }
                 lastDTime = Time.time;
@@ -492,6 +495,7 @@ public class Player1PController_kuwagata : MonoBehaviour
                     activeDashKey = KeyCode.None;
                     activeDashKey = KeyCode.A;
                     currentSpeed = dashSpeed;
+                    play_SE.PlayOneShot(dash_SE);
                     //Debug.Log("左ダッシュ開始！");
                 }
                 lastATime = Time.time;
@@ -535,9 +539,9 @@ public class Player1PController_kuwagata : MonoBehaviour
 
         Player2PController p2Script = collision.gameObject.GetComponent<Player2PController>();
 
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_2") && goattack_1P == true)
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_2") && goattack_1P == true&& normal == true)
         {
-            Debug.Log("test");
+           
 
 
 
@@ -667,6 +671,7 @@ public class Player1PController_kuwagata : MonoBehaviour
         hasGrown = true;
         float directionX = Mathf.Sign(transform.localScale.x);
         transform.localScale = new Vector3(0.7f * directionX, 0.7f, 0.7f);
+        play_SE.PlayOneShot(growth_SE);
     }
     public void ApplyDiveHitKnockback(float directionX)
     {

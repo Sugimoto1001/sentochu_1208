@@ -95,9 +95,10 @@ public class Player2PController_kuwagata : MonoBehaviour
     //SE
     public AudioClip normal_SE;
     public AudioClip strong_SE;
-
     public AudioClip Stomp_SE;
-
+    public AudioClip jump_SE;
+    public AudioClip dash_SE;
+    public AudioClip growth_SE;
 
     AudioSource play_SE;
 
@@ -286,6 +287,11 @@ public class Player2PController_kuwagata : MonoBehaviour
 
         }
 
+        if (Input.GetKeyDown(KeyCode.RightControl))
+        {
+            OKattack = true;
+        }
+
         if (attack_cooltime == Max_attack_cooltime - 100)
         {
             canattack = false;
@@ -431,6 +437,7 @@ public class Player2PController_kuwagata : MonoBehaviour
                 isDashing = false;
                 activeDashKey = KeyCode.None;
                 currentSpeed = speed;
+                play_SE.PlayOneShot(dash_SE);
                 //Debug.Log("通常移動に戻りました");
             }
         }
@@ -445,6 +452,7 @@ public class Player2PController_kuwagata : MonoBehaviour
                     activeDashKey = KeyCode.None; // 直後のバグ防止に一旦クリア
                     activeDashKey = KeyCode.LeftArrow;
                     currentSpeed = dashSpeed;
+                    play_SE.PlayOneShot(dash_SE);
                     //Debug.Log("右ダッシュ開始！");
                 }
                 lastDTime = Time.time;
@@ -626,6 +634,7 @@ public class Player2PController_kuwagata : MonoBehaviour
         hasGrown = true;
         float directionX = Mathf.Sign(transform.localScale.x);
         transform.localScale = new Vector3(0.7f * directionX, 0.7f, 0.7f);
+        play_SE.PlayOneShot(growth_SE);
     }
 
     public void ApplyDiveHitKnockback(float directionX)

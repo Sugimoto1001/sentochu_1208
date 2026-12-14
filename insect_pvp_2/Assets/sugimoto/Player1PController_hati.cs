@@ -104,8 +104,12 @@ public class Player1PController_hati : MonoBehaviour
     public attack_2P poison;
 
     //SE
-    //public AudioClip normal_SE;
-    //public AudioClip strong_SE;
+    public AudioClip normal_SE;
+    public AudioClip strong_SE;
+    public AudioClip Stomp_SE;
+    public AudioClip jump_SE;
+    public AudioClip dash_SE;
+    public AudioClip growth_SE;
 
     AudioSource play_SE;
 
@@ -119,7 +123,7 @@ public class Player1PController_hati : MonoBehaviour
         //Rigitbody2Dをとってくる
         rbody = this.GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
-        //play_SE = GetComponent<AudioSource>();
+        play_SE = GetComponent<AudioSource>();
 
         goattack_1P = false;
         canattack = false;
@@ -299,6 +303,11 @@ public class Player1PController_hati : MonoBehaviour
 
         }
 
+        if (Input.GetKey(KeyCode.E))
+        {
+            OKattack = true;
+        }
+
         if (attack_cooltime == Max_attack_cooltime - 100)
         {
             canattack = false;
@@ -459,6 +468,7 @@ public class Player1PController_hati : MonoBehaviour
                 isDashing = false;
                 activeDashKey = KeyCode.None;
                 currentSpeed = speed;
+                play_SE.PlayOneShot(dash_SE);
                 //Debug.Log("通常移動に戻りました");
             }
         }
@@ -473,6 +483,7 @@ public class Player1PController_hati : MonoBehaviour
                     activeDashKey = KeyCode.None; // 直後のバグ防止に一旦クリア
                     activeDashKey = KeyCode.D;
                     currentSpeed = dashSpeed;
+                    play_SE.PlayOneShot(dash_SE);
                     //Debug.Log("右ダッシュ開始！");
                 }
                 lastDTime = Time.time;
@@ -541,7 +552,7 @@ public class Player1PController_hati : MonoBehaviour
                 {
                     ToDamage.ToDamage_2P(attack_powar);
                     //Debug.Log("ダメージ成功");
-                    //play_SE.PlayOneShot(normal_SE);
+                    play_SE.PlayOneShot(normal_SE);
                     goattack_1P = false;
                     normal = false;
                 }
@@ -552,7 +563,7 @@ public class Player1PController_hati : MonoBehaviour
                 {
                     ToDamage.ToDamage_2P_baby(attack_powar);
                     //Debug.Log("ダメージ成功");
-                    // play_SE.PlayOneShot(normal_SE);
+                    play_SE.PlayOneShot(normal_SE);
                     goattack_1P = false;
                     normal = false;
                 }
@@ -581,7 +592,7 @@ public class Player1PController_hati : MonoBehaviour
                 {
                     ToDamage.ToDamage_2P_strong(attack_powar);
                     //Debug.Log("ダメージ成功");
-                    // play_SE.PlayOneShot(strong_SE);
+                     play_SE.PlayOneShot(strong_SE);
                     goattack_1P = false;
                     strong = false;
                 }
@@ -602,7 +613,7 @@ public class Player1PController_hati : MonoBehaviour
                     ToDamage.ToDamage_2P_strong_baby(attack_powar);
 
                     //Debug.Log("ダメージ成功");
-                    // play_SE.PlayOneShot(strong_SE);
+                     play_SE.PlayOneShot(strong_SE);
                     goattack_1P = false;
                     strong = false;
                 }
@@ -634,6 +645,7 @@ public class Player1PController_hati : MonoBehaviour
 
                 Debug.Log("踏みつけ攻撃成功");
                 ToDamage.ToDamage_2P(attack_powar / 2);
+                play_SE.PlayOneShot(Stomp_SE);
                 Stomp = false;
 
             }
@@ -701,6 +713,7 @@ public class Player1PController_hati : MonoBehaviour
         hasGrown = true;
         float directionX = Mathf.Sign(transform.localScale.x);
         transform.localScale = new Vector3(0.7f * directionX, 0.7f, 0.7f);
+        play_SE.PlayOneShot(growth_SE);
     }
 
     public void ApplyDiveHitKnockback(float directionX)

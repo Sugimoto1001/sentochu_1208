@@ -106,6 +106,18 @@ public class Player2PController_hati : MonoBehaviour
 
     public attack_1P poison;
 
+
+    //SE
+    public AudioClip normal_SE;
+    public AudioClip strong_SE;
+    public AudioClip Stomp_SE;
+    public AudioClip jump_SE;
+    public AudioClip dash_SE;
+    public AudioClip growth_SE;
+
+
+    AudioSource play_SE;
+
     [SerializeField] private InputAction _inputAction;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -113,6 +125,7 @@ public class Player2PController_hati : MonoBehaviour
         //Rigitbody2Dをとってくる
         rbody = this.GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
+        play_SE = GetComponent<AudioSource>();
         goattack_2P = false;
         canattack = false;
         currentSpeed = speed; // 初期速度は通常速度
@@ -285,6 +298,11 @@ public class Player2PController_hati : MonoBehaviour
 
         }
 
+        if (Input.GetKeyDown(KeyCode.RightControl))
+        {
+            OKattack = true;
+        }
+
         if (attack_cooltime == Max_attack_cooltime - 100)
         {
             canattack = false;
@@ -448,6 +466,7 @@ public class Player2PController_hati : MonoBehaviour
                     activeDashKey = KeyCode.None; // 直後のバグ防止に一旦クリア
                     activeDashKey = KeyCode.LeftArrow;
                     currentSpeed = dashSpeed;
+                    play_SE.PlayOneShot(dash_SE);
                     //Debug.Log("右ダッシュ開始！");
                 }
                 lastDTime = Time.time;
@@ -462,6 +481,7 @@ public class Player2PController_hati : MonoBehaviour
                     activeDashKey = KeyCode.None;
                     activeDashKey = KeyCode.RightArrow;
                     currentSpeed = dashSpeed;
+                    play_SE.PlayOneShot(dash_SE);
                     //Debug.Log("左ダッシュ開始！");
                 }
                 lastATime = Time.time;
@@ -501,7 +521,7 @@ public class Player2PController_hati : MonoBehaviour
 
         Player1PController_hati p1Script_poison = this.gameObject.GetComponent<Player1PController_hati>();
 
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_1") && normal == true)
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_1") && normal == true && goattack_2P == true)
         {
 
 
@@ -511,7 +531,7 @@ public class Player2PController_hati : MonoBehaviour
                 {
                     ToDamage.ToDamage_1P(attack_powar);
                     //Debug.Log("ダメージ成功a");
-
+                    play_SE.PlayOneShot(normal_SE);
                     goattack_2P = false;
                     normal = false;
                 }
@@ -522,7 +542,7 @@ public class Player2PController_hati : MonoBehaviour
                 {
                     ToDamage.ToDamage_1P_baby(attack_powar);
                     //Debug.Log("ダメージ成功");
-                    // play_SE.PlayOneShot(normal_SE);
+                    play_SE.PlayOneShot(normal_SE);
                     goattack_2P = false;
                     normal = false;
                     //Debug.Log("omaeyowai");
@@ -554,6 +574,7 @@ public class Player2PController_hati : MonoBehaviour
                 {
                     ToDamage.ToDamage_1P_strong(attack_powar);
                     //Debug.Log("ダメージ成功");
+                    play_SE.PlayOneShot(strong_SE);
                     goattack_2P = false;
                     strong = false;
                 }
@@ -577,7 +598,7 @@ public class Player2PController_hati : MonoBehaviour
                 {
                     ToDamage.ToDamage_1P_strong_baby(attack_powar);
                     //Debug.Log("ダメージ成功");
-                    // play_SE.PlayOneShot(strong_SE);
+                    play_SE.PlayOneShot(strong_SE);
                     goattack_2P = false;
                     strong = false;
                 }
@@ -610,6 +631,7 @@ public class Player2PController_hati : MonoBehaviour
 
                 Debug.Log("踏みつけ攻撃成功");
                 ToDamage.ToDamage_1P(attack_powar / 2);
+                play_SE.PlayOneShot(Stomp_SE);
                 Stomp = false;
 
             }
@@ -622,6 +644,7 @@ public class Player2PController_hati : MonoBehaviour
         hasGrown = true;
         float directionX = Mathf.Sign(transform.localScale.x);
         transform.localScale = new Vector3(0.7f * directionX, 0.7f, 0.7f);
+        play_SE.PlayOneShot(growth_SE);
     }
 
     //通常攻撃コルーチン実装

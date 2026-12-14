@@ -38,6 +38,7 @@ public class PlayerController : MonoBehaviour
     public float current_stan_cooltime;
     public bool Stomp = false;
     public bool isThrown = false;
+    private bool isTriggered = false;
 
     //コルーチン実装
     public float attack_time = 2.0f;
@@ -107,8 +108,10 @@ public class PlayerController : MonoBehaviour
     //SE
     public AudioClip normal_SE;
     public AudioClip strong_SE;
-
     public AudioClip Stomp_SE;
+    public AudioClip jump_SE;
+    public AudioClip dash_SE;
+    public AudioClip growth_SE;
 
 
     AudioSource play_SE;
@@ -306,7 +309,10 @@ public class PlayerController : MonoBehaviour
 
         }
 
-
+        if (Input.GetKey(KeyCode.E))
+        {
+            OKattack = true;
+        }
 
 
         if (attack_cooltime == Max_attack_cooltime - 100)
@@ -385,6 +391,7 @@ public class PlayerController : MonoBehaviour
             rbody.AddForce(jumpPw, ForceMode2D.Impulse);    //瞬間的な力を加える
             goJump = false;                                 //ジャンプフラグを下す 
             anim.SetBool("fly", false);
+            
         }
 
 
@@ -454,16 +461,18 @@ public class PlayerController : MonoBehaviour
 
             case HoldInteraction:
                 // HoldInteractionの場合は長押し
-                //Debug.Log("長押しされたよ！");
+                
 
                 if (OKattack == true && OkStrong)
                 {
+                    Debug.Log("長押しされたよ！");
                     strong = true;
                     StartCoroutine(AttackCoroutine());
                     StartCoroutine(StrongAttackCoroutine());
                     anim.SetBool("attack", Okattackmotion == true);
                     StartCoroutine(Attackmotion());
                     StartCoroutine(Attackcancel());
+                    
                 }
 
                 break;
@@ -499,6 +508,7 @@ public class PlayerController : MonoBehaviour
                     activeDashKey = KeyCode.D;
                     currentSpeed = dashSpeed;
                     //Debug.Log("右ダッシュ開始！");
+                    play_SE.PlayOneShot(dash_SE);
                 }
                 lastDTime = Time.time;
             }
@@ -514,6 +524,7 @@ public class PlayerController : MonoBehaviour
                     activeDashKey = KeyCode.A;
                     currentSpeed = dashSpeed;
                     //Debug.Log("左ダッシュ開始！");
+                    play_SE.PlayOneShot(dash_SE);
                 }
                 lastATime = Time.time;
             }
@@ -554,9 +565,9 @@ public class PlayerController : MonoBehaviour
 
         Player2PController p2Script = this.gameObject.GetComponent<Player2PController>();
 
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_2") && goattack_1P == true && normal == true && Stomp == false)
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_2")&& goattack_1P == true && normal == true && Stomp == false)
         {
-
+            
 
             if (hasGrown == true)
             {
@@ -565,7 +576,7 @@ public class PlayerController : MonoBehaviour
                     ToDamage.ToDamage_2P(attack_powar);
                     //Debug.Log("ダメージ成功");
                     play_SE.PlayOneShot(normal_SE);
-
+               
                     goattack_1P = false;
                     normal = false;
                 }
@@ -578,7 +589,7 @@ public class PlayerController : MonoBehaviour
                     ToDamage.ToDamage_2P_baby(attack_powar);
                     //Debug.Log("ダメージ成功");
                     play_SE.PlayOneShot(normal_SE);
-
+                  
                     goattack_1P = false;
                     normal = false;
                 }
@@ -587,15 +598,10 @@ public class PlayerController : MonoBehaviour
 
 
         }
-        else
+     
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_2") && strong == true && Stomp == false)
         {
-            goattack_1P = false;
-            normal = false;
-            //Debug.Log("敵が見つかりませんでした。");
-        }
-
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_2") && strong == true)
-        {
+            
 
             if (hasGrown == true)
             {
@@ -606,7 +612,7 @@ public class PlayerController : MonoBehaviour
                     ToDamage.ToDamage_2P_strong(attack_powar);
                     //Debug.Log("ダメージ成功");
                     play_SE.PlayOneShot(strong_SE);
-
+                   
                     goattack_1P = false;
                     strong = false;
                 }
@@ -619,7 +625,7 @@ public class PlayerController : MonoBehaviour
                     ToDamage.ToDamage_2P_strong_baby(attack_powar);
                     Debug.Log("ダメージ成功");
                     play_SE.PlayOneShot(strong_SE);
-
+                    
                     goattack_1P = false;
                     strong = false;
 
@@ -690,7 +696,7 @@ public class PlayerController : MonoBehaviour
         goattack_1P = false;
         strong = false;
         normal = false;
-
+       
     }
 
 
@@ -699,6 +705,7 @@ public class PlayerController : MonoBehaviour
         hasGrown = true;
         float directionX = Mathf.Sign(transform.localScale.x);
         transform.localScale = new Vector3(0.7f * directionX, 0.7f, 0.7f);
+        play_SE.PlayOneShot(growth_SE);
     }
 
     // 2Pから呼び出されるノックバックの受付メソッド

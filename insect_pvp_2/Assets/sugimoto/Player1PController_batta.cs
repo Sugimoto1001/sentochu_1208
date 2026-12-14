@@ -103,8 +103,10 @@ public class Player1PController_batta : MonoBehaviour
     //SE
     public AudioClip normal_SE;
     public AudioClip strong_SE;
-
     public AudioClip Stomp_SE;
+    public AudioClip jump_SE;
+    public AudioClip dash_SE;
+    public AudioClip growth_SE;
 
     AudioSource play_SE;
 
@@ -313,6 +315,11 @@ public class Player1PController_batta : MonoBehaviour
 
         }
 
+        if (Input.GetKey(KeyCode.E))
+        {
+            OKattack = true;
+        }
+
         if (strong == true && right == true && OkStrong)
         {
             this.transform.Translate(Vector3.right * Time.deltaTime * DashAttack);
@@ -502,6 +509,7 @@ public class Player1PController_batta : MonoBehaviour
                     activeDashKey = KeyCode.None; // 直後のバグ防止に一旦クリア
                     activeDashKey = KeyCode.D;
                     currentSpeed = dashSpeed;
+                    play_SE.PlayOneShot(dash_SE);
                     //Debug.Log("右ダッシュ開始！");
                 }
                 lastDTime = Time.time;
@@ -517,6 +525,7 @@ public class Player1PController_batta : MonoBehaviour
                     activeDashKey = KeyCode.None;
                     activeDashKey = KeyCode.A;
                     currentSpeed = dashSpeed;
+                    play_SE.PlayOneShot(dash_SE);
                     //Debug.Log("左ダッシュ開始！");
                 }
                 lastATime = Time.time;
@@ -593,7 +602,7 @@ public class Player1PController_batta : MonoBehaviour
         else
         {
             goattack_1P = false;
-            normal = false;
+            
             //Debug.Log("敵が見つかりませんでした。");
         }
 
@@ -718,6 +727,7 @@ public class Player1PController_batta : MonoBehaviour
         hasGrown = true;
         float directionX = Mathf.Sign(transform.localScale.x);
         transform.localScale = new Vector3(0.7f * directionX, 0.7f, 0.7f);
+        play_SE.PlayOneShot(growth_SE);
     }
 
 

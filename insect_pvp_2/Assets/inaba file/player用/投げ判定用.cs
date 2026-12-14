@@ -69,11 +69,21 @@ public class PlayerThrow_1P : MonoBehaviour
     private Collider2D[] currentP2Colliders_kumo = null;
     private float targetOriginalGravity_kumo = 1f;
 
+    //SE
+    public AudioClip hold_SE;
+    public AudioClip throw_SE;
+    public AudioClip hit_SE;
+    public AudioClip miss_throw_SE;
+
+    AudioSource play_SE;
+
+
     private void Awake()
     {
         player1PController_kuwagata = GetComponent<Player1PController_kuwagata>();
         rbody = GetComponent<Rigidbody2D>();
         myColliders = GetComponentsInChildren<Collider2D>(); 
+        play_SE = GetComponent<AudioSource>();
     }
 
     // TapOrHoldExampleからこのメソッドを呼び出す
@@ -141,6 +151,7 @@ public class PlayerThrow_1P : MonoBehaviour
         {
             // --- 掴み成立 ---
             Debug.Log("掴み成立");
+            play_SE.PlayOneShot(hold_SE);
             isGrabbing = true;
             currentTargetP2 = targetP2;
             // 掴む前の速度を保存
@@ -200,6 +211,7 @@ public class PlayerThrow_1P : MonoBehaviour
             if (targetAttack2P_kuwagata != null)
             {
                 targetAttack2P_kuwagata.ToDamage_2P(throwDamage);
+                play_SE.PlayOneShot(throw_SE);
             }
             Debug.Log("うわあああああ");
 
@@ -246,6 +258,7 @@ public class PlayerThrow_1P : MonoBehaviour
             {
                 // --- 掴み成立 ---
                 Debug.Log("掴み成立");
+                play_SE.PlayOneShot(hold_SE);
                 isGrabbing = true;
                 currentTargetP2_kabuto = targetP2_kabuto;
                 // 掴む前の速度を保存
@@ -305,6 +318,7 @@ public class PlayerThrow_1P : MonoBehaviour
                 if (targetAttack2P_kabuto != null)
                 {
                     targetAttack2P_kabuto.ToDamage_2P(throwDamage);
+                    play_SE.PlayOneShot(throw_SE);
                 }
                 Debug.Log("うわあああああ");
 
@@ -350,6 +364,7 @@ public class PlayerThrow_1P : MonoBehaviour
                 {
                     // --- 掴み成立 ---
                     Debug.Log("掴み成立");
+                    play_SE.PlayOneShot(hold_SE);
                     isGrabbing = true;
                     currentTargetP2_kama = targetP2_kama;
                     // 掴む前の速度を保存
@@ -410,6 +425,7 @@ public class PlayerThrow_1P : MonoBehaviour
                     if (targetAttack2P_kama != null)
                     {
                         targetAttack2P_kama.ToDamage_2P(throwDamage);
+                        play_SE.PlayOneShot(throw_SE);
                     }
                     // 掴み中の速度低下を解除
                     player1PController_kuwagata.isGrabSlowed = false;
@@ -462,6 +478,7 @@ public class PlayerThrow_1P : MonoBehaviour
                 {
                     // --- 掴み成立 ---
                     Debug.Log("掴み成立");
+                    play_SE.PlayOneShot(hold_SE);
                     isGrabbing = true;
                     currentTargetP2_batta = targetP2_batta;
                     // 掴む前の速度を保存
@@ -522,6 +539,7 @@ public class PlayerThrow_1P : MonoBehaviour
                     if (targetAttack2P_batta != null)
                     {
                         targetAttack2P_batta.ToDamage_2P(throwDamage);
+                        play_SE.PlayOneShot(throw_SE);
                     }
                     // 掴み中の速度低下を解除
                     player1PController_kuwagata.isGrabSlowed = false;
@@ -574,6 +592,7 @@ public class PlayerThrow_1P : MonoBehaviour
                 {
                     // --- 掴み成立 ---
                     Debug.Log("掴み成立");
+                    play_SE.PlayOneShot(hold_SE);
                     isGrabbing = true;
                     currentTargetP2_hati = targetP2_hati;
                     // 掴む前の速度を保存
@@ -634,6 +653,7 @@ public class PlayerThrow_1P : MonoBehaviour
                     if (targetAttack2P_hati != null)
                     {
                         targetAttack2P_hati.ToDamage_2P(throwDamage);
+                        play_SE.PlayOneShot(throw_SE);
                     }
                     // 掴み中の速度低下を解除
                     player1PController_kuwagata.isGrabSlowed = false;
@@ -686,6 +706,7 @@ public class PlayerThrow_1P : MonoBehaviour
                 {
                     // --- 掴み成立 ---
                     Debug.Log("掴み成立");
+                    play_SE.PlayOneShot(hold_SE);
                     isGrabbing = true;
                     currentTargetP2_kumo = targetP2_kumo;
                     // 掴む前の速度を保存
@@ -746,6 +767,7 @@ public class PlayerThrow_1P : MonoBehaviour
                     if (targetAttack2P_kumo != null)
                     {
                         targetAttack2P_kumo.ToDamage_2P(throwDamage);
+                        play_SE.PlayOneShot(throw_SE);
                     }
                     // 掴み中の速度低下を解除
                     player1PController_kuwagata.isGrabSlowed = false;
@@ -774,6 +796,7 @@ public class PlayerThrow_1P : MonoBehaviour
                     Debug.Log("投げ空振り");
                     yield return new WaitForSeconds(throwWhiffRecovery);
                     player1PController_kuwagata.isStopped = false;
+                    
                 }
             }
         }
@@ -860,8 +883,10 @@ public class PlayerThrow_1P : MonoBehaviour
                         if (targetAttack2P_kuwagata != null)
                         {
                             targetAttack2P_kuwagata.ToDamage_2P(wallHitDamage);
+                            play_SE.PlayOneShot(hit_SE);
                         }
                         Debug.Log("ころさないで");
+                        
 
                         /* Debug.Log(
                              $"2P：壁に衝突！追加ダメージ {wallHitDamage} / 残りHP {targetP2.HP_2P}"
@@ -1047,6 +1072,7 @@ public class PlayerThrow_1P : MonoBehaviour
                         if (targetAttack2P_kabuto != null)
                         {
                             targetAttack2P_kabuto.ToDamage_2P(wallHitDamage);
+                            play_SE.PlayOneShot(hit_SE);
                         }
                         Debug.Log("ころさないで");
 
@@ -1234,6 +1260,7 @@ public class PlayerThrow_1P : MonoBehaviour
                         if (targetAttack2P_kama != null)
                         {
                             targetAttack2P_kama.ToDamage_2P(wallHitDamage);
+                            play_SE.PlayOneShot(hit_SE);
                         }
                         Debug.Log("ころさないで");
 
@@ -1421,6 +1448,7 @@ public class PlayerThrow_1P : MonoBehaviour
                         if (targetAttack2P_batta != null)
                         {
                             targetAttack2P_batta.ToDamage_2P(wallHitDamage);
+                            play_SE.PlayOneShot(hit_SE);
                         }
                         Debug.Log("ころさないで");
 
@@ -1608,6 +1636,7 @@ public class PlayerThrow_1P : MonoBehaviour
                         if (targetAttack2P_hati != null)
                         {
                             targetAttack2P_hati.ToDamage_2P(wallHitDamage);
+                            play_SE.PlayOneShot(hit_SE);
                         }
                         Debug.Log("ころさないで");
 
@@ -1795,6 +1824,7 @@ public class PlayerThrow_1P : MonoBehaviour
                         if (targetAttack2P_kumo != null)
                         {
                             targetAttack2P_kumo.ToDamage_2P(wallHitDamage);
+                            play_SE.PlayOneShot(hit_SE);
                         }
                         Debug.Log("ころさないで");
 

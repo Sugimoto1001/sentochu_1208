@@ -101,8 +101,10 @@ public class Player2PController_batta : MonoBehaviour
     //SE
     public AudioClip normal_SE;
     public AudioClip strong_SE;
-
     public AudioClip Stomp_SE;
+    public AudioClip jump_SE;
+    public AudioClip dash_SE;
+    public AudioClip growth_SE;
 
 
     AudioSource play_SE;
@@ -300,6 +302,11 @@ public class Player2PController_batta : MonoBehaviour
 
         }
 
+        if (Input.GetKeyDown(KeyCode.RightControl))
+        {
+            OKattack = true;
+        }
+
         if (strong == true && right == true)
         {
             this.transform.Translate(Vector3.right * Time.deltaTime * DashAttack);
@@ -478,6 +485,7 @@ public class Player2PController_batta : MonoBehaviour
                     activeDashKey = KeyCode.None; // 直後のバグ防止に一旦クリア
                     activeDashKey = KeyCode.LeftArrow;
                     currentSpeed = dashSpeed;
+                    play_SE.PlayOneShot(dash_SE);
                     //Debug.Log("右ダッシュ開始！");
                 }
                 lastDTime = Time.time;
@@ -492,6 +500,7 @@ public class Player2PController_batta : MonoBehaviour
                     activeDashKey = KeyCode.None;
                     activeDashKey = KeyCode.RightArrow;
                     currentSpeed = dashSpeed;
+                    play_SE.PlayOneShot(dash_SE);
                     //Debug.Log("左ダッシュ開始！");
                 }
                 lastATime = Time.time;
@@ -530,7 +539,7 @@ public class Player2PController_batta : MonoBehaviour
 
         PlayerController p1Script = collision.gameObject.GetComponent<PlayerController>();
 
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_1") && goattack_2P == true && normal == true && Stomp == false)
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_1") && normal == true && Stomp == false)
         {
 
 
@@ -541,7 +550,7 @@ public class Player2PController_batta : MonoBehaviour
                     normal = false;
                     ToDamage.ToDamage_1P(attack_powar);
                     //Debug.Log("ダメージ成功a");
-
+                    play_SE.PlayOneShot(normal_SE);
                     goattack_2P = false;
 
                 }
@@ -555,7 +564,7 @@ public class Player2PController_batta : MonoBehaviour
                     normal = false;
                     ToDamage.ToDamage_1P_baby(attack_powar);
                     //Debug.Log("ダメージ成功");
-                    // play_SE.PlayOneShot(normal_SE);
+                    play_SE.PlayOneShot(normal_SE);
                     goattack_2P = false;
 
 
@@ -579,7 +588,7 @@ public class Player2PController_batta : MonoBehaviour
                     strong = false;
                     ToDamage.ToDamage_1P_strong(attack_powar);
                     //Debug.Log("ダメージ成功");
-
+                    play_SE.PlayOneShot(strong_SE);
                     goattack_2P = false;
 
                 }
@@ -593,7 +602,7 @@ public class Player2PController_batta : MonoBehaviour
                     strong = false;
                     ToDamage.ToDamage_1P_strong_baby(attack_powar);
                     //Debug.Log("ダメージ成功");
-                    // play_SE.PlayOneShot(strong_SE);
+                    play_SE.PlayOneShot(strong_SE);
                     goattack_2P = false;
 
                 }
@@ -690,6 +699,7 @@ public class Player2PController_batta : MonoBehaviour
         hasGrown = true;
         float directionX = Mathf.Sign(transform.localScale.x);
         transform.localScale = new Vector3(0.7f * directionX, 0.7f, 0.7f);
+        play_SE.PlayOneShot(growth_SE);
     }
 
     public void ApplyDiveHitKnockback(float directionX)

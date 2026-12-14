@@ -13,6 +13,10 @@ public class TitleController : MonoBehaviour
         play_SE = GetComponent<AudioSource>();
     }
 
+    private void Awake()
+    {
+        Application.targetFrameRate = 60;
+    }
     public void onClickStertButton()
     {
         UnityEngine.SceneManagement.SceneManager.LoadScene("GameScene");

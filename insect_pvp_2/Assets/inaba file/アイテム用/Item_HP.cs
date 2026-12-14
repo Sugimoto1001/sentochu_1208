@@ -9,7 +9,15 @@ public class Item_HP : MonoBehaviour
 
     static public float currentHP_1P = 100; // åªç›HP
     static public float currentHP_2P = 100; // åªç›HP
+//SE
+    public AudioClip cure_SE;
 
+    AudioSource play_SE;
+
+    private void Start()
+    {
+        play_SE = GetComponent<AudioSource>();
+    }
 
     public void OnCollisionEnter2D(Collision2D collision)
     {
@@ -28,7 +36,7 @@ public class Item_HP : MonoBehaviour
                 {
                     ToCute.ToCute(cure);
                     Debug.Log("1PécÇËHP" + currentHP_1P);
-
+                    play_SE.PlayOneShot(cure_SE);
 
                 }
 
@@ -52,7 +60,7 @@ public class Item_HP : MonoBehaviour
                 {
                     ToCute.ToCute(cure);
                     Debug.Log("2PécÇËHP" + currentHP_2P);
-
+                    play_SE.PlayOneShot(cure_SE);
 
                 }
 
