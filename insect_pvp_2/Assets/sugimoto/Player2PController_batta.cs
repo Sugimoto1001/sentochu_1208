@@ -5,6 +5,7 @@ using UnityEngine.InputSystem.Interactions;
 using UnityEngine.UIElements;
 using System.Collections;
 using static UnityEngine.RuleTile.TilingRuleOutput;
+using TMPro;
 
 public class Player2PController_batta : MonoBehaviour
 {
@@ -194,6 +195,8 @@ public class Player2PController_batta : MonoBehaviour
             CanMove = true;
         }
 
+     
+
         //ínè„îªíË
         onGround = Physics2D.CircleCast(transform.position, //î≠éÀà íu
                                         0.2f,               //â~ÇÃîºåa
@@ -306,7 +309,7 @@ public class Player2PController_batta : MonoBehaviour
         {
             OKattack = true;
         }
-
+   
         if (strong == true && right == true)
         {
             this.transform.Translate(Vector3.right * Time.deltaTime * DashAttack);

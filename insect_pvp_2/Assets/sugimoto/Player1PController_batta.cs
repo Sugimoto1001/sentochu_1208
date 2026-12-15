@@ -52,7 +52,7 @@ public class Player1PController_batta : MonoBehaviour
     public float doubleTapThreshold = 0.3f;    // 連打を許容する時間（秒）
     private float currentSpeed;                // 現在の適用速度
     private bool isDashing = false;            // ダッシュ中フラグ
-    private bool gofry = false;
+    public bool gofry = false;
     public float I_can_fry = 500.0f;
     public float frying_spped = 5.0f;
     //private bool isFrying = false;
@@ -120,7 +120,7 @@ public class Player1PController_batta : MonoBehaviour
         //Rigitbody2Dをとってくる
         rbody = this.GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
-        //play_SE = GetComponent<AudioSource>();
+        play_SE = GetComponent<AudioSource>();
 
         goattack_1P = false;
         canattack = false;

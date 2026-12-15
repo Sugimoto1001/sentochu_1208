@@ -505,7 +505,7 @@ public class Player2PController_kuwagata : MonoBehaviour
         PlayerController p1Script = this.gameObject.GetComponent<PlayerController>();
 
 
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_1") && goattack_2P == true && normal == true)
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_1") && normal == true)
         {
 
 

@@ -521,7 +521,7 @@ public class Player2PController_hati : MonoBehaviour
 
         Player1PController_hati p1Script_poison = this.gameObject.GetComponent<Player1PController_hati>();
 
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_1") && normal == true && goattack_2P == true)
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_1") && normal == true )
         {
 
 

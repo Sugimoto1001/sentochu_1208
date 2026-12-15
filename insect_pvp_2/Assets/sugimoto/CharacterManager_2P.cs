@@ -95,9 +95,16 @@ public class CharacterManager_2P : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.RightControl))
         {
-            SwitchCharacter();
-            Debug.Log("2Pキャラクター変更");
+            Invoke("DelayAction", 0.1f);
+
         }
+
+       
+    }
+
+    void DelayAction()
+    {
+        SwitchCharacter();
     }
 
     void SwitchCharacter()

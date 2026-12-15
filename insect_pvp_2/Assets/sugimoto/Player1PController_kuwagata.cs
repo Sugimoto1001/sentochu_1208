@@ -300,6 +300,11 @@ public class Player1PController_kuwagata : MonoBehaviour
 
         }
 
+        if (Input.GetKey(KeyCode.E))
+        {
+            OKattack = true;
+        }
+
         if (attack_cooltime == Max_attack_cooltime - 100)
         {
             canattack = false;
@@ -539,7 +544,7 @@ public class Player1PController_kuwagata : MonoBehaviour
 
         Player2PController p2Script = collision.gameObject.GetComponent<Player2PController>();
 
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_2") && goattack_1P == true&& normal == true)
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_2") &&normal == true)
         {
            
 

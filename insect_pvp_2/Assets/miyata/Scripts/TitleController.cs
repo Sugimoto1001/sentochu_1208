@@ -17,6 +17,7 @@ public class TitleController : MonoBehaviour
     {
         Application.targetFrameRate = 60;
     }
+
     public void onClickStertButton()
     {
         UnityEngine.SceneManagement.SceneManager.LoadScene("GameScene");

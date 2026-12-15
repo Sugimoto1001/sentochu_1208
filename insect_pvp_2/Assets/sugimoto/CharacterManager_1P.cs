@@ -95,8 +95,12 @@ public class CharacterManager_1P : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.E))
         {
-            SwitchCharacter();
+            Invoke("DelayAction", 0.1f);
         }
+    }
+    void DelayAction()
+    {
+        SwitchCharacter();
     }
 
     void SwitchCharacter()

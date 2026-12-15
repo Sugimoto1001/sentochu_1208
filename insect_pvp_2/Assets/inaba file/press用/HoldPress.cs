@@ -13,6 +13,9 @@ public class TapOrHoldExample : MonoBehaviour
     private Player2PController_hati player2PController_hati;
     private Player1PController_kuwagata player1PController_kuwa;
     private Player2PController_kuwagata player2PController_kuwa;
+    private Player1PController_batta player1PController_batta;
+    private Player2PController_batta player2PController_batta;
+
 
     // PlayerThrow_1P、2Pへの参照
     private PlayerThrow_1P playerThrow;
@@ -30,6 +33,9 @@ public class TapOrHoldExample : MonoBehaviour
         player2PController_hati = GetComponent<Player2PController_hati>();
         player1PController_kuwa = GetComponent<Player1PController_kuwagata>();
         player2PController_kuwa = GetComponent<Player2PController_kuwagata>();
+        player1PController_batta = GetComponent<Player1PController_batta>();
+        player2PController_batta = GetComponent<Player2PController_batta>();
+
         playerThrow = GetComponent<PlayerThrow_1P>();
         playerThrow_2P = GetComponent<PlayerThrow_2P>();
 
@@ -169,6 +175,48 @@ public class TapOrHoldExample : MonoBehaviour
                     {
                         playerThrow_2P.OnThrowInputHeld();
                     }
+                    break;
+            }
+        }
+
+
+        if (player1PController_batta != null)
+        {
+            switch (ctx.interaction)
+            {
+                case TapInteraction:
+                    Debug.Log("短押しされたよ！");
+
+                    player1PController_batta.OnAttackInputPressed();
+                    break;
+
+                case HoldInteraction:
+                    Debug.Log("長押しされたよ！");
+
+                    //if (playerThrow != null)
+                    //{
+                    //    playerThrow.OnThrowInputHeld();
+                    //}
+                    break;
+            }
+        }
+        if (player2PController_batta != null)
+        {
+            switch (ctx.interaction)
+            {
+                case TapInteraction:
+                    Debug.Log("短押しされたよ！");
+
+                    player2PController_batta.OnAttackInputPressed();
+                    break;
+
+                case HoldInteraction:
+                    Debug.Log("長押しされたよ！");
+
+                    //if (playerThrow_2P != null)
+                    //{
+                    //    playerThrow_2P.OnThrowInputHeld();
+                    //}
                     break;
             }
         }
