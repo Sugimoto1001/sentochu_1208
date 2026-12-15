@@ -9,8 +9,17 @@ EditorBuildSettings:
     path: Assets/miyata/Scenees/Title.unity
     guid: 76319c68b1303b640ba253a830f060bb
   - enabled: 1
+    path: Assets/inaba/GameMode.unity
+    guid: 31aacd49a6c9cde449de4e6fe0ef4733
+  - enabled: 1
+    path: Assets/inaba/1PCharacterSelect.unity
+    guid: c82bd4e1f4e5aae468224bbbc2334dfd
+  - enabled: 1
     path: Assets/CharacterSelect.unity
     guid: 2258e373161246743b09ebadb561a4e1
+  - enabled: 1
+    path: Assets/inaba/NPCBattle.unity
+    guid: 1ae8fede775d53147b4d1b7e3e344523
   - enabled: 1
     path: Assets/Stage1.unity
     guid: d81ef1973492dfa4ab6c50af67b95fe0
