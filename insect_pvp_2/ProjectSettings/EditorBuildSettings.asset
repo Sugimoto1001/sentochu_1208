@@ -17,9 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/CharacterSelect.unity
     guid: 2258e373161246743b09ebadb561a4e1
-  - enabled: 0
+  - enabled: 1
     path: Assets/inaba/NPCBattle.unity
-    guid: 1ae8fede775d53147b4d1b7e3e344523
+    guid: 24ba03af281a1ea4f813af8ea6e339a5
   - enabled: 1
     path: Assets/Stage1.unity
     guid: d81ef1973492dfa4ab6c50af67b95fe0

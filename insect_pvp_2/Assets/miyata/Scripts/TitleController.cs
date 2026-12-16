@@ -20,7 +20,7 @@ public class TitleController : MonoBehaviour
 
     public void onClickStertButton()
     {
-        UnityEngine.SceneManagement.SceneManager.LoadScene("GameScene");
+        UnityEngine.SceneManagement.SceneManager.LoadScene("GameMode");
     }
 
     public void StartTitle()
