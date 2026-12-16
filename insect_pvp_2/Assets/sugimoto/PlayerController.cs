@@ -120,7 +120,10 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private InputAction _inputAction;
     [SerializeField] private Animator effect;
-    
+
+
+  
+
     void Start()
     {
         //Rigitbody2Dをとってくる
@@ -138,6 +141,7 @@ public class PlayerController : MonoBehaviour
         OkStrong = true;
         Okattackmotion = true;
         Okflyattack = true;
+     
     }
 
 
@@ -649,11 +653,13 @@ public class PlayerController : MonoBehaviour
     {
         Debug.Log("攻撃不可");
         OKattack = false;
+       
 
         yield return new WaitForSeconds(attack_time);
 
         Debug.Log("攻撃可能");
         OKattack = true;
+        
     }
 
     //強攻撃コルーチン実装
