@@ -478,7 +478,7 @@ MonoBehaviour:
   doubleTapThreshold: 0.3
   isGrabSlowed: 0
   grabSlowAmount: 2.5
-  growthTimer: 60
+  growthTimer: 30
   isStopped: 0
   isInvincible: 0
   knockbackForce: 7
@@ -1732,8 +1732,8 @@ Transform:
   m_GameObject: {fileID: 326965921}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.15, y: 5.35, z: 0}
-  m_LocalScale: {x: 21.173103, y: 0.53748804, z: 1}
+  m_LocalPosition: {x: 0.15, y: 6.7632, z: 0}
+  m_LocalScale: {x: 21.173103, y: 3.363869, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -2113,7 +2113,7 @@ MonoBehaviour:
   doubleTapThreshold: 0.3
   I_can_fry: 500
   frying_spped: 5
-  growthTimer: 60
+  growthTimer: 30
   isStopped: 0
   knockbackForce: 7
   knockbackUpForce: 3
@@ -2566,6 +2566,7 @@ Transform:
   m_Children:
   - {fileID: 372538311}
   - {fileID: 1661682863}
+  - {fileID: 1151610154}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &450947572
@@ -2777,8 +2778,8 @@ MonoBehaviour:
   current_stan_cooltime: 0
   Stomp: 0
   isThrown: 0
-  attack_time: 2
-  Strong_attack_time: 10
+  attack_time: 0.5
+  Strong_attack_time: 5
   attack_motion: 0.5
   fly_attack_time: 2
   OKattack: 0
@@ -2789,7 +2790,7 @@ MonoBehaviour:
   doubleTapThreshold: 0.3
   I_can_fry: 500
   frying_spped: 5
-  growthTimer: 60
+  growthTimer: 30
   knockbackForce: 7
   knockbackUpForce: 3
   knockbackDuration: 0.4
@@ -2830,6 +2831,7 @@ MonoBehaviour:
       m_Action: Input
       m_Flags: 0
     m_Flags: 0
+  effect: {fileID: 0}
 --- !u!114 &450947579
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3352,6 +3354,7 @@ MonoBehaviour:
       m_Action: Input
       m_Flags: 0
     m_Flags: 0
+  effect: {fileID: 0}
 --- !u!212 &507386645
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -3962,7 +3965,7 @@ MonoBehaviour:
   frying_spped: 5
   isGrabSlowed: 0
   grabSlowAmount: 2.5
-  growthTimer: 60
+  growthTimer: 30
   getstan: 1
   isStopped: 0
   knockbackForce: 7
@@ -4737,7 +4740,7 @@ MonoBehaviour:
   doubleTapThreshold: 0.3
   I_can_fry: 500
   frying_spped: 5
-  growthTimer: 60
+  growthTimer: 30
   knockbackForce: 7
   knockbackUpForce: 3
   knockbackDuration: 0.4
@@ -5370,7 +5373,7 @@ MonoBehaviour:
   gofry: 0
   I_can_fry: 500
   frying_spped: 5
-  growthTimer: 60
+  growthTimer: 30
   isStopped: 0
   knockbackForce: 7
   knockbackUpForce: 3
@@ -6528,7 +6531,7 @@ MonoBehaviour:
   frying_spped: 5
   isGrabSlowed: 0
   grabSlowAmount: 2.5
-  growthTimer: 60
+  growthTimer: 30
   isStopped: 0
   knockbackForce: 7
   knockbackUpForce: 3
@@ -6973,6 +6976,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1151610153
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1151610154}
+  m_Layer: 10
+  m_Name: kabutoAttackEffect
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1151610154
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1151610153}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 450947571}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1226449320
 GameObject:
   m_ObjectHideFlags: 0
@@ -7393,7 +7427,7 @@ MonoBehaviour:
   doubleTapThreshold: 0.3
   I_can_fry: 500
   frying_spped: 5
-  growthTimer: 60
+  growthTimer: 30
   getstan: 1
   knockbackForce: 7
   knockbackUpForce: 3
@@ -8358,8 +8392,8 @@ Transform:
   m_GameObject: {fileID: 1586315707}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.7374, y: 0.03, z: 0}
-  m_LocalScale: {x: 1.6050091, y: 10.0877, z: 1}
+  m_LocalPosition: {x: -9.7374, y: 1.0005, z: 0}
+  m_LocalScale: {x: 1.6050091, y: 12.028573, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -8626,8 +8660,8 @@ MonoBehaviour:
   canstan_2P: 0
   Stomp: 0
   isThrown: 0
-  attack_time: 2
-  Strong_attack_time: 10
+  attack_time: 0.5
+  Strong_attack_time: 5
   attack_motion: 0.5
   fly_attack_time: 2
   OKattack: 0
@@ -9444,8 +9478,8 @@ Transform:
   m_GameObject: {fileID: 1720291312}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.8097, y: 0, z: 0}
-  m_LocalScale: {x: 1.6896437, y: 10.0877, z: 1}
+  m_LocalPosition: {x: 10.1502, y: 1.1067, z: 0}
+  m_LocalScale: {x: 2.3707392, y: 12.300941, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -9516,7 +9550,7 @@ MonoBehaviour:
   doubleTapThreshold: 0.3
   isGrabSlowed: 0
   grabSlowAmount: 2.5
-  growthTimer: 60
+  growthTimer: 30
   isStopped: 0
   isInvincible: 0
   knockbackForce: 7
@@ -9945,7 +9979,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2005040311663161981, guid: 62b5087c5da17fe47a9f6993d30c29bb, type: 3}
       propertyPath: spawnInterval
-      value: 91.61
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 2005040311663161981, guid: 62b5087c5da17fe47a9f6993d30c29bb, type: 3}
       propertyPath: countdownScript

@@ -872,7 +872,7 @@ public class Player2PController_hati : MonoBehaviour
                 float launchDirection = currentDirX;
 
                 // ‚«”ò‚Î‚·‰¡‚Ì—ÍA•‚‚©‚¹‚éc‚Ì—ÍA’…’nŒã‚Ìd’¼•b”
-                p1Script_kumo_poison.ApplyDiveHitKnockback(launchDirection);
+                p1Script_batta_poison.ApplyDiveHitKnockback(launchDirection);
 
                 // “¥‚İ‚Â‚¯¬Œ÷‚É2P‚ÌHP‚ğŒ¸‚ç‚·ˆ—
 

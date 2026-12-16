@@ -92,6 +92,7 @@ public class Player1PController_kamakiri : MonoBehaviour
     AudioSource play_SE;
 
     [SerializeField] private InputAction _inputAction;
+    [SerializeField] private Animator effect;
     void Start()
     {
         //Rigitbody2D‚ð‚Æ‚Á‚Ä‚­‚é
@@ -365,6 +366,7 @@ public class Player1PController_kamakiri : MonoBehaviour
                     anim.SetBool("n_attack", Okattackmotion == true);
                     StartCoroutine(Attackmotion());
                     StartCoroutine(Attackcancel());
+                    effect.Play("effectAttack");
                 }
 
                 break;

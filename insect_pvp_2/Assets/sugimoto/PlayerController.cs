@@ -119,7 +119,7 @@ public class PlayerController : MonoBehaviour
     public attack_1P attack_stun;
 
     [SerializeField] private InputAction _inputAction;
-
+    [SerializeField] private Animator effect;
     
     void Start()
     {
@@ -440,7 +440,7 @@ public class PlayerController : MonoBehaviour
     }
 
     // InputAction‚ÌperformedƒCƒxƒ“ƒg
-    private void OnPerformed(InputAction.CallbackContext ctx)
+     private void OnPerformed(InputAction.CallbackContext ctx)
     {
         // ’Z‰Ÿ‚µ‚©’·‰Ÿ‚µ‚©‚Ì”»•Ê
         switch (ctx.interaction)
