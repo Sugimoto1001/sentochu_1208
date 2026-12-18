@@ -137,6 +137,9 @@ public class Player2PController_batta : MonoBehaviour
         // もしゲームが開始されていなければ、これ以降の移動処理を実行しない
         if (countdownScript != null && !countdownScript.isGameActive)
         {
+            anim.SetBool("attack", false);
+            anim.SetBool("fly", false);
+            anim.SetBool("Walk", false);
             return;
         }
 
@@ -222,6 +225,9 @@ public class Player2PController_batta : MonoBehaviour
         if (isStopped == true)
         {
             axisH = 0f;
+            anim.SetBool("attack", false);
+            anim.SetBool("fly", false);
+            anim.SetBool("Walk", false);
             return;
         }
 
@@ -542,7 +548,7 @@ public class Player2PController_batta : MonoBehaviour
 
         PlayerController p1Script = collision.gameObject.GetComponent<PlayerController>();
 
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_1") && normal == true && Stomp == false)
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_1") && normal == true && Stomp == false && isStopped == false)
         {
 
 
@@ -582,7 +588,7 @@ public class Player2PController_batta : MonoBehaviour
             }
         }
 
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_1") && strong == true)
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Player_1") && strong == true && isStopped == false)
         {
             if (strong == true && hasGrown == true)
             {

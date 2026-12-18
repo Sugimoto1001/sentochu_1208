@@ -87,6 +87,7 @@ public class Player2PController_kumo : MonoBehaviour
     public AudioClip dash_SE;
     public AudioClip growth_SE;
 
+    public attack_2P attack_stun;
 
     AudioSource play_SE;
 
@@ -114,6 +115,9 @@ public class Player2PController_kumo : MonoBehaviour
         // もしゲームが開始されていなければ、これ以降の移動処理を実行しない
         if (countdownScript != null && !countdownScript.isGameActive)
         {
+            anim.SetBool("attack", false);
+            anim.SetBool("fly", false);
+            anim.SetBool("Walk", false);
             return;
         }
 
@@ -125,6 +129,11 @@ public class Player2PController_kumo : MonoBehaviour
             {
                 growth();
             }
+        }
+
+        if (attack_2P.canstun)
+        {
+            isStopped = true;
         }
 
         if (attack_cooltime > 0)
@@ -150,6 +159,9 @@ public class Player2PController_kumo : MonoBehaviour
         if (isStopped)
         {
             axisH = 0f;
+            anim.SetBool("attack", false);
+            anim.SetBool("fly", false);
+            anim.SetBool("Walk", false);
             return;
         }
 

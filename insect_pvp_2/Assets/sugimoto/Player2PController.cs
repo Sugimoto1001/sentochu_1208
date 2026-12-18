@@ -140,6 +140,9 @@ public class Player2PController : MonoBehaviour
         // もしゲームが開始されていなければ、これ以降の移動処理を実行しない
         if (countdownScript != null && !countdownScript.isGameActive)
         {
+            anim.SetBool("attack", false);
+            anim.SetBool("fly", false);
+            anim.SetBool("Walk", false);
             return;
         }
 
@@ -221,6 +224,9 @@ public class Player2PController : MonoBehaviour
         if (isStopped == true)
         {
             axisH = 0f;
+            anim.SetBool("attack", false);
+            anim.SetBool("fly", false);
+            anim.SetBool("Walk", false);
             return;
         }
 
@@ -906,7 +912,11 @@ public class Player2PController : MonoBehaviour
     public void OnAttackInputPressed()
     {
         // 操作不能（スタン中など）なら入力を受け付けない
-        if (isStopped && !isDiving) return;
+        if (isStopped && !isDiving)
+        {
+            anim.SetBool("Idal", true);
+            return;
+        }
 
         if (onGround)
         {
@@ -922,6 +932,7 @@ public class Player2PController : MonoBehaviour
             gofry = false;
             goJump = false;   // 空中でのジャンプ予約を強制クリア
             StartCoroutine(FlyAttackCoroutine());
+            anim.SetBool("fly", true);
         }
     }
 

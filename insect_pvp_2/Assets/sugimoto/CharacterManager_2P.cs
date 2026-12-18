@@ -18,10 +18,25 @@ public class CharacterManager_2P : MonoBehaviour
     public GameObject notbattle3;
     public GameObject notbattle4;
 
+    [Header("交代禁止用")]
+    public GameObject kabuto_2P;
+    public GameObject kama_2P;
+    public GameObject kuwa_2P;
+    public GameObject batta_2P;
+    public GameObject hati_2P;
+    public GameObject kumo_2P;
+
     private GameObject currentCharacter;
 
     void Start()
     {
+        kabuto_2P = GameObject.Find("kabutomusi - 2P");
+        kama_2P = GameObject.Find("kamakiri - 2P");
+        kuwa_2P = GameObject.Find("kuwagata - 2P");
+        batta_2P = GameObject.Find("batta - 2P");
+        hati_2P = GameObject.Find("hati - 2P");
+        kumo_2P = GameObject.Find("kumo - 2P");
+
         // 選択結果が2体あるか確認
         if (CharacterSelectData.player2Selections == null ||
             CharacterSelectData.player2Selections.Count < 2)
@@ -93,7 +108,13 @@ public class CharacterManager_2P : MonoBehaviour
             return;
         }
 
-        if (Input.GetKeyDown(KeyCode.RightControl))
+        if (Input.GetKeyDown(KeyCode.RightControl) &&
+            kabuto_2P.GetComponent<Player2PController>().isStopped == false &&
+            kama_2P.GetComponent<Player2PController_kamakiri>().isStopped == false &&
+            kuwa_2P.GetComponent<Player2PController_kuwagata>().isStopped == false &&
+            batta_2P.GetComponent<Player2PController_batta>().isStopped == false &&
+            hati_2P.GetComponent<Player2PController_hati>().isStopped == false &&
+            kumo_2P.GetComponent<Player2PController_kumo>().isStopped == false)
         {
             Invoke("DelayAction", 0.1f);
 

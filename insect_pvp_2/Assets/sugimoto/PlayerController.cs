@@ -151,6 +151,9 @@ public class PlayerController : MonoBehaviour
         if (countdownScript != null && !countdownScript.isGameActive)
         {
             Notbattle = true;
+            anim.SetBool("attack", false);
+            anim.SetBool("fly", false);
+            anim.SetBool("Walk", false);
             return;
         }
         else
@@ -231,6 +234,9 @@ public class PlayerController : MonoBehaviour
         if (isStopped == true)
         {
             axisH = 0f;
+            anim.SetBool("attack", false);
+            anim.SetBool("fly", false);
+            anim.SetBool("Walk", false);
             return;
         }
 
@@ -944,7 +950,11 @@ public class PlayerController : MonoBehaviour
     public void OnAttackInputPressed()
     {
         // 操作不能（スタン中など）なら入力を受け付けない
-        if (isStopped && !isDiving) return;
+        if (isStopped && !isDiving) 
+        {
+            anim.SetBool("Idal", true);
+            return;
+        }
 
         if (onGround)
         {
@@ -961,7 +971,7 @@ public class PlayerController : MonoBehaviour
             gofry = false;
             goJump = false;   // 空中でのジャンプ予約を強制クリア
             StartCoroutine(FlyAttackCoroutine());
-
+            anim.SetBool("fly", true);
             Debug.Log("空中落下攻撃");
         }
     }

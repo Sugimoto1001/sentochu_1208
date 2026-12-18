@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using UnityEngine.TextCore.Text;
 
 public class CharacterManager_1P : MonoBehaviour
 {
@@ -18,10 +19,27 @@ public class CharacterManager_1P : MonoBehaviour
     public GameObject notbattle3;
     public GameObject notbattle4;
 
+    [Header("交代禁止用")]
+    public GameObject kabuto_1P;
+    public GameObject kama_1P;
+    public GameObject kuwa_1P;
+    public GameObject batta_1P;
+    public GameObject hati_1P;
+    public GameObject kumo_1P;
+
     private GameObject currentCharacter;
+
+    
 
     void Start()
     {
+        kabuto_1P = GameObject.Find("kabutomusi_0");
+        kama_1P = GameObject.Find("kamakiri - 1P");
+        kuwa_1P = GameObject.Find("kuwagata - 1P");
+        batta_1P = GameObject.Find("batta - 1P");
+        hati_1P = GameObject.Find("hati - 1P");
+        kumo_1P = GameObject.Find("kumo - 1P");
+
         // 選択結果が2体あるか確認
         if (CharacterSelectData.player1Selections == null ||
             CharacterSelectData.player1Selections.Count < 2)
@@ -93,7 +111,13 @@ public class CharacterManager_1P : MonoBehaviour
             return;
         }
 
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.E) && 
+            kabuto_1P.GetComponent<PlayerController>().isStopped == false &&
+            kama_1P.GetComponent<Player1PController_kamakiri>().isStopped == false &&
+            kuwa_1P.GetComponent<Player1PController_kuwagata>().isStopped == false &&
+            batta_1P.GetComponent<Player1PController_batta>().isStopped == false &&
+            hati_1P.GetComponent<Player1PController_hati>().isStopped == false &&
+            kumo_1P.GetComponent<Player1PController_kumo>().isStopped == false)
         {
             Invoke("DelayAction", 0.1f);
         }

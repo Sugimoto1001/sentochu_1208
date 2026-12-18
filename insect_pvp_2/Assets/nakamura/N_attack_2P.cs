@@ -22,11 +22,10 @@ public class attack_2P : MonoBehaviour
     void Start()
     {
         // HPの初期化は最初の1回だけ
-        if (!hpInitialized)
-        {
+      
             currentHP_2P = MAX_HP_2P;
-            hpInitialized = true;
-        }
+           
+        
 
         UpdateHPBar();
     }

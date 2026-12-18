@@ -497,6 +497,7 @@ MonoBehaviour:
   jump_SE: {fileID: 0}
   dash_SE: {fileID: 8300000, guid: 3a6aaf71cb9a8534a9629615a9e75b0b, type: 3}
   growth_SE: {fileID: 8300000, guid: 2a01e84e45a6ccf4083919992640fad7, type: 3}
+  attack_stun: {fileID: 98195144}
   _inputAction:
     m_Name: Input
     m_Type: 0
@@ -1995,8 +1996,8 @@ Transform:
   m_GameObject: {fileID: 326965921}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.15, y: 6.7632, z: 0}
-  m_LocalScale: {x: 21.173103, y: 3.363869, z: 1}
+  m_LocalPosition: {x: 0.15, y: 6.8448, z: 0}
+  m_LocalScale: {x: 24.597881, y: 3.2007213, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -2935,7 +2936,7 @@ Transform:
   m_GameObject: {fileID: 424218099}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 25.8, y: 5.65, z: 0}
+  m_LocalPosition: {x: 3.11, y: 5.65, z: 0}
   m_LocalScale: {x: 0.54718, y: 0.57802, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2987,7 +2988,7 @@ SpriteRenderer:
   m_SortingOrder: 2
   m_Sprite: {fileID: -8093871131691428909, guid: 5f4706168a6e1f8439bca44e23cf7cb0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 1
+  m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 3.81, y: 4.84}
@@ -7839,6 +7840,12 @@ MonoBehaviour:
   notbattle2: {fileID: 0}
   notbattle3: {fileID: 0}
   notbattle4: {fileID: 0}
+  kabuto_1P: {fileID: 450947569}
+  kama_1P: {fileID: 507386640}
+  kuwa_1P: {fileID: 589729407}
+  batta_1P: {fileID: 871849801}
+  hati_1P: {fileID: 386294912}
+  kumo_1P: {fileID: 98195138}
 --- !u!4 &1140446199
 Transform:
   m_ObjectHideFlags: 0
@@ -8206,6 +8213,12 @@ MonoBehaviour:
   notbattle2: {fileID: 0}
   notbattle3: {fileID: 0}
   notbattle4: {fileID: 0}
+  kabuto_2P: {fileID: 1660295284}
+  kama_2P: {fileID: 245965288}
+  kuwa_2P: {fileID: 1070264020}
+  batta_2P: {fileID: 641054448}
+  hati_2P: {fileID: 1471173050}
+  kumo_2P: {fileID: 1790061394}
 --- !u!1 &1447606511
 GameObject:
   m_ObjectHideFlags: 0
@@ -8232,7 +8245,7 @@ Transform:
   m_GameObject: {fileID: 1447606511}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -26.57, y: 5.65, z: 0}
+  m_LocalPosition: {x: -3.3, y: 5.65, z: 0}
   m_LocalScale: {x: 0.54718, y: 0.57802, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8284,7 +8297,7 @@ SpriteRenderer:
   m_SortingOrder: 2
   m_Sprite: {fileID: -8093871131691428909, guid: 5f4706168a6e1f8439bca44e23cf7cb0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 3.81, y: 4.84}
@@ -9327,8 +9340,8 @@ Transform:
   m_GameObject: {fileID: 1586315707}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.7374, y: 1.0005, z: 0}
-  m_LocalScale: {x: 1.6050091, y: 12.028573, z: 1}
+  m_LocalPosition: {x: -10.7366, y: 1.0005, z: 0}
+  m_LocalScale: {x: 3.603406, y: 12.028573, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -9490,8 +9503,8 @@ Transform:
   m_GameObject: {fileID: 1648235702}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.02, y: -6, z: 0}
-  m_LocalScale: {x: 21.54503, y: 2.1196, z: 1}
+  m_LocalPosition: {x: -0.0058, y: -6.9728, z: 0}
+  m_LocalScale: {x: 24.67379, y: 4.0650725, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -10414,8 +10427,8 @@ Transform:
   m_GameObject: {fileID: 1720291312}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.1502, y: 1.1067, z: 0}
-  m_LocalScale: {x: 2.3707392, y: 12.300941, z: 1}
+  m_LocalPosition: {x: 10.7416, y: 1.1067, z: 0}
+  m_LocalScale: {x: 3.5535011, y: 12.300941, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -10504,6 +10517,7 @@ MonoBehaviour:
   Stomp_SE: {fileID: 0}
   dash_SE: {fileID: 8300000, guid: 3a6aaf71cb9a8534a9629615a9e75b0b, type: 3}
   growth_SE: {fileID: 8300000, guid: 2a01e84e45a6ccf4083919992640fad7, type: 3}
+  attack_stun: {fileID: 1790061400}
   _inputAction:
     m_Name: Input
     m_Type: 0

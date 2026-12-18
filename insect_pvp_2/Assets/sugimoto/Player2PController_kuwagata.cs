@@ -128,6 +128,9 @@ public class Player2PController_kuwagata : MonoBehaviour
         // もしゲームが開始されていなければ、これ以降の移動処理を実行しない
         if (countdownScript != null && !countdownScript.isGameActive)
         {
+            anim.SetBool("attack", false);
+            anim.SetBool("fly", false);
+            anim.SetBool("Walk", false);
             return;
         }
 
@@ -215,6 +218,9 @@ public class Player2PController_kuwagata : MonoBehaviour
         if (isStopped == true)
         {
             axisH = 0f;
+            anim.SetBool("attack", false);
+            anim.SetBool("fly", false);
+            anim.SetBool("Walk", false);
             return;
         }
 
